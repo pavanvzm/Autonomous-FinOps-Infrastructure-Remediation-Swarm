@@ -38,9 +38,11 @@ logger = logging.getLogger(__name__)
 
 async def main() -> None:
     """Connect to Temporal server and start the worker."""
-    temporal_host = "localhost:7233"
-    namespace = "finops-swarm"
-    task_queue = "finops-remediation-queue"
+    import os
+
+    temporal_host = os.getenv("TEMPORAL_HOST", "localhost:7233")
+    namespace = os.getenv("TEMPORAL_NAMESPACE", "finops-swarm")
+    task_queue = os.getenv("TEMPORAL_TASK_QUEUE", "finops-remediation-queue")
 
     client = await Client.connect(temporal_host, namespace=namespace)
 
@@ -74,6 +76,11 @@ async def main() -> None:
     await worker.run()
 
 
-if __name__ == "__main__":
+def cli() -> None:
+    """Console script entrypoint for `finops-worker`."""
     logging.basicConfig(level=logging.INFO)
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    cli()

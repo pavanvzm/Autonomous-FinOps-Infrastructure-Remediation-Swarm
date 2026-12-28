@@ -1,5 +1,6 @@
 # Core
 pydantic>=2.0,<3.0
+python-dotenv>=1.0,<2.0
 
 # AWS SDK
 boto3>=1.34,<2.0
@@ -14,13 +15,19 @@ temporalio>=1.0,<2.0
 langgraph>=0.1,<1.0
 langchain-core>=0.3,<1.0
 
-# Testing
-pytest>=8.0,<9.0
-pytest-asyncio>=0.23,<1.0
-pytest-mock>=3.12,<4.0
+# Web / Slack Webhook
+fastapi>=0.110,<1.0
+uvicorn>=0.27,<1.0
+python-multipart>=0.0.9,<1.0
+slack-sdk>=3.27,<4.0
 
-# HTTP (TFC API)
+# HTTP (TFC API / PagerDuty)
 httpx>=0.27,<1.0
 
 # Utilities
 python-dateutil>=2.8,<3.0
+
+# Testing
+pytest>=8.0,<9.0
+pytest-asyncio>=0.23,<1.0
+pytest-mock>=3.12,<4.0
