@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finops-swarm"
+version = "0.1.0"
+description = "Autonomous FinOps Infrastructure Remediation Swarm (Temporal + Kafka + LangGraph + Slack HITL)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "boto3>=1.34,<2.0",
+    "aiokafka>=0.10,<1.0",
+    "temporalio>=1.0,<2.0",
+    "langgraph>=0.1,<1.0",
+    "langchain-core>=0.3,<1.0",
+    "fastapi>=0.110,<1.0",
+    "uvicorn>=0.27,<1.0",
+    "python-multipart>=0.0.9,<1.0",
+    "slack-sdk>=3.27,<4.0",
+    "httpx>=0.27,<1.0",
+    "python-dateutil>=2.8,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=0.23,<1.0",
+    "pytest-mock>=3.12,<4.0",
+]
+
+[project.scripts]
+finops-worker = "finops_swarm.worker:cli"
+finops-web = "finops_swarm.web_app:cli"
+finops-consumer = "finops_swarm.kafka.consumer:cli"
+
+[tool.setuptools.packages.find]
+include = ["finops_swarm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

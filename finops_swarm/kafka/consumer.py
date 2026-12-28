@@ -171,3 +171,14 @@ class TelemetryAgentConsumer:
         if self._consumer:
             await self._consumer.stop()
         await self.producer.stop()
+
+
+def cli() -> None:
+    """Console script entrypoint for `finops-consumer`."""
+    logging.basicConfig(level=logging.INFO)
+    consumer = TelemetryAgentConsumer()
+    asyncio.run(consumer.run_forever())
+
+
+if __name__ == "__main__":
+    cli()
